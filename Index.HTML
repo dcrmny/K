@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 1 · Lock-In Protocol</title>
+
+<style>
+:root {
+  --bg: #f6f1ea;
+  --card: #fbfaf7;
+  --accent: #8b7b6e;
+  --text: #2f2f2f;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  color: var(--text);
+}
+
+h1 { font-size: 22px; margin-bottom: 12px; }
+h2 { font-size: 18px; margin-top: 0; }
+
+.section, #output {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+p, li {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: white;
+  font-size: 14px;
+}
+
+button:active { background: #eee; }
+strong { color: var(--accent); }
+</style>
+</head>
+
+<body>
+
+<h1>Phase 1 · Daily Lock-In</h1>
+
+<div class="section">
+<p><strong>Activity today</strong></p>
+<button onclick="setActivity('sedentary')">Sedentary / &lt;5k steps</button>
+<button onclick="setActivity('moderate')">Errands / 5–8k steps</button>
+<button onclick="setActivity('work')">Cleaning job (2–5k steps)</button>
+<button onclick="setActivity('workPlus')">Work + extra exercise</button>
+</div>
+
+<div class="section">
+<p><strong>Hormonal status</strong></p>
+<button onclick="setHormones('normal')">Normal</button>
+<button onclick="setHormones('pms')">PMS / hormonal</button>
+<button onclick="setHormones('period')">On period</button>
+</div>
+
+<div class="section">
+<p><strong>Physical state</strong></p>
+<button onclick="setState('normal')">Normal</button>
+<button onclick="setState('weak')">Weak / lightheaded</button>
+<button onclick="setState('sick')">Inflamed / sick</button>
+</div>
+
+<div class="section">
+<p><strong>Craving risk</strong></p>
+<button onclick="setCraving('low')">Low</button>
+<button onclick="setCraving('sweet')">Sweet cravings</button>
+<button onclick="setCraving('bread')">Bread cravings</button>
+</div>
+
+<div id="output"></div>
+
+<script>
+let activity='sedentary', hormones='normal', state='normal', craving='low';
+
+function setActivity(v){ activity=v; generate(); }
+function setHormones(v){ hormones=v; generate(); }
+function setState(v){ state=v; generate(); }
+function setCraving(v){ craving=v; generate(); }
+
+function generate() {
+
+  let calories = "650–700";
+  if(activity==='moderate') calories="700–800";
+  if(activity==='work') calories="800–900";
+  if(activity==='workPlus') calories="850–950";
+
+  let water = "2.5–3 L";
+  if(activity!=='sedentary') water="3–3.5 L";
+  if(hormones!=='normal') water="3.5 L (salt mandatory)";
+
+  let tips=[], swaps=[], movement=[];
+
+  if(hormones!=='normal'){
+    tips.push("Cravings are hormonal, not hunger — do not respond with food");
+    tips.push("Magnesium at night to reduce appetite signaling");
+  }
+
+  if(state==='weak'){
+    tips.push("Bone broth before first meal to stabilize blood pressure");
+    tips.push("No extended standing fasted");
+  }
+
+  if(craving==='sweet'){
+    swaps.push("Stevia tea/coffee only");
+    swaps.push("Hot liquids before considering food");
+  }
+
+  if(craving==='bread'){
+    swaps.push("Crunchy veg volume (cabbage, carrots)");
+    swaps.push("Extra lean protein — no starch replacements allowed");
+  }
+
+  if(activity==='sedentary'){
+    movement.push("Posture resets (feet, hips, spine)");
+    movement.push("Glute bridges 2×15");
+    movement.push("Calf raises + foot spreading");
+  } else {
+    movement.push("Walking counts — no compensation food");
+  }
+
+  document.getElementById("output").innerHTML = `
+  <h2>Today’s Lock-In Instructions</h2>
+
+  <p><strong>Calories:</strong> ${calories}</p>
+  <p><strong>Water:</strong> ${water}</p>
+  <p><strong>Protein floor:</strong> 130g (non-negotiable)</p>
+
+  <p><strong>Eating Window:</strong> 20:4</p>
+  <ul>
+    <li><strong>Hour 0–20:</strong> water, tea, coffee, broth only</li>
+    <li><strong>Hour 1 meal:</strong> 400–450 kcal (40–60g protein, veg, minimal fat)</li>
+    <li><strong>Optional mini:</strong> 100–150 kcal protein only</li>
+    <li><strong>Hour 4 meal:</strong> 250–300 kcal protein + veg</li>
+  </ul>
+
+  <p><strong>Nutrition boundaries:</strong></p>
+  <ul>
+    <li>No bread, wraps, rice, or substitutes</li>
+    <li>No liquid calories except broth</li>
+    <li>No food after eating window — teeth brushed, gum in</li>
+  </ul>
+
+  <p><strong>Movement focus:</strong></p>
+  <ul>${movement.map(m=>`<li>${m}</li>`).join("")}</ul>
+
+  <p><strong>Craving suppression tools:</strong></p>
+  <ul>${swaps.map(s=>`<li>${s}</li>`).join("")}</ul>
+
+  <p><strong>Body-care flex:</strong></p>
+  <ul>
+    <li>Salt prevents appetite rebound</li>
+    <li>Protein preserves muscle + skin</li>
+    <li>Rest allowed — overeating is not</li>
+  </ul>
+
+  <p><strong>Rule:</strong> Hunger is expected. Structure decides.</p>
+  `;
+}
+</script>
+
+</body>
+</html>
